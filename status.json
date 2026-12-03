@@ -1,0 +1,12 @@
+{
+  "service": "nexra-keepalive",
+  "source": "vds-timer",
+  "checked_at": "2026-12-04T00:14:54Z",
+  "checked_ts": 1796343294,
+  "run_id": "vds-202612040014",
+  "repo": "olegmrponsao34-boop/nexra-paas-worker",
+  "all_ok": true,
+  "targets": {
+    "vds": {"url": "http://91.92.43.202:18443/health", "ok": true, "http": 200, "ms": 1, "error": null}
+  }
+}
