@@ -5,6 +5,8 @@ on:
     # GitHub's minimum granularity is 5 minutes. Runs can be delayed 2-10 min
     # under load; that is still inside Render's 15-minute idle window.
     - cron: "*/5 * * * *"
+  push:
+    branches: [master]
   workflow_dispatch:
 
 permissions:
