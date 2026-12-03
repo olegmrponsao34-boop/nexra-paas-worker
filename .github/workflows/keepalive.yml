@@ -1,0 +1,62 @@
+name: keepalive
+
+on:
+  schedule:
+    # GitHub's minimum granularity is 5 minutes. Runs can be delayed 2-10 min
+    # under load; that is still inside Render's 15-minute idle window.
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ping VDS + worker
+        env:
+          VDS_URL: ${{ vars.VDS_URL || 'http://91.92.43.202:18443/health' }}
+          WORKER_URL: ${{ vars.WORKER_URL }}
+        run: python3 scripts/ping.py
+
+      - name: Publish status to gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          git init -q pages
+          cd pages
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth=1 origin gh-pages; then
+            git checkout -q -B gh-pages FETCH_HEAD
+          else
+            git checkout -q --orphan gh-pages
+          fi
+          git rm -rfq . 2>/dev/null || true
+          cp -r "$GITHUB_WORKSPACE/public/." .
+          touch .nojekyll
+          git config user.name "nexra-bot"
+          git config user.email "nexra-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "keepalive $(date -u +%FT%TZ)"
+          git push -f -q origin gh-pages
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### keepalive round"
+            echo ""
+            echo '```json'
+            cat public/status.json || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

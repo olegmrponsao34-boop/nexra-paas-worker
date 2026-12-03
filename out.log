@@ -1,0 +1,2 @@
+{"event": "start", "version": "1.0.0", "port": 8099, "targets": ["http://91.92.43.202:18443/health"], "interval_s": 30, "interval_override": false}
+{"event": "keepalive", "round": 1, "ok": true, "targets": {"http://91.92.43.202:18443/health": {"ok": true, "http": 200, "ms": 398, "error": null}}, "failed": []}

@@ -1,0 +1,24 @@
+# Fly.io: cardless Free plan is $1 one-time credit, expires in 7 days.
+# Enough for a short test, not for 24/7. Rename `app` if the name is taken.
+app = "nexra-paas-worker"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  KEEPALIVE_INTERVAL = "300"
+  KEEPALIVE_TARGETS = "http://91.92.43.202:18443/health"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: nexra-paas-worker
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: KEEPALIVE_INTERVAL
+        value: "300"
+      - key: KEEPALIVE_TIMEOUT
+        value: "15"
+      - key: KEEPALIVE_TARGETS
+        value: "http://91.92.43.202:18443/health"
+      # Render injects RENDER_EXTERNAL_URL; worker.py self-pings it every 5 min,
+      # so the free instance does not hit the 15-minute idle spin-down.
