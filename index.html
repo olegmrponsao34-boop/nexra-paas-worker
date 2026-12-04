@@ -1,23 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="120">
 <title>nexra keepalive</title>
 <style>
-body{background:#0d1117;color:#c9d1d9;font:15px/1.5 ui-monospace,Consolas,monospace;margin:0;padding:40px}
-.card{max-width:760px;margin:0 auto;border:1px solid #30363d;border-radius:12px;padding:28px}
-h1{font-size:18px;margin:0 0 4px}
-.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:#2ecc71;color:#08110a;font-weight:700;margin:12px 0}
-table{border-collapse:collapse;width:100%;margin-top:14px}
-td,th{text-align:left;padding:6px 10px;border-bottom:1px solid #21262d}
-a{color:#58a6ff}
-</style></head><body><div class="card">
-<h1>nexra-paas-worker &mdash; keepalive</h1>
-<div>updated 2026-12-04T00:14:54Z &middot; source: VDS systemd timer (5 min)</div>
-<div class="badge">ALL OK</div>
-<table><tr><th>target</th><th>http</th><th>ms</th><th>ok</th></tr>
-<tr><td>vds public gate</td><td>200</td><td>1</td><td>true</td></tr>
-
-</table>
-<p><a href="status.json">status.json</a> &middot;
-<a href="https://github.com/olegmrponsao34-boop/nexra-paas-worker">repo</a></p>
-</div></body></html>
+:root{color-scheme:dark}
+body{margin:0;background:#0b0d10;color:#d6d9de;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+main{max-width:900px;margin:0 auto;padding:36px 20px}
+h1{font-size:18px;margin:0 0 4px;font-weight:600}
+.sub{color:#7d8590;font-size:12px;margin-bottom:24px}
+.banner{padding:14px 16px;border-radius:8px;margin-bottom:20px;font-size:13px}
+.up{background:#0d2818;border:1px solid #1f6f3f;color:#3fb950}
+.down{background:#2d1214;border:1px solid #6e2a2e;color:#f85149}
+table{width:100%;border-collapse:collapse;background:#12161b;border:1px solid #21262d;border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #21262d;font-size:12px;word-break:break-all}
+th{color:#7d8590;font-weight:500}
+tr:last-child td{border-bottom:0}
+.ok{color:#3fb950}.bad{color:#f85149}
+.foot{color:#484f58;font-size:11px;margin-top:18px}
+</style></head><body><main>
+<h1>nexra keepalive</h1>
+<div class="sub">github actions &middot; every 5 min &middot; this page is rewritten on each run</div>
+<div class="banner up">
+all targets healthy &middot; 2026-12-04T09:59:18+00:00
+</div>
+<table><thead><tr><th>name</th><th>url</th><th>state</th><th>http</th><th>latency</th><th>error</th></tr></thead>
+<tbody><tr><td>vds</td><td>http://91.92.43.202:18443/health</td><td class='ok'>ok</td><td>200</td><td>211 ms</td><td></td></tr></tbody></table>
+<div class="foot">run 47311616189 &middot; olegmrponsao34-boop/nexra-paas-worker &middot; rss-free watchdog</div>
+</main></body></html>
