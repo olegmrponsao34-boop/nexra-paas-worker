@@ -1,8 +1,8 @@
 {
   "service": "nexra-keepalive",
-  "checked_at": "2026-12-05T09:37:58+00:00",
-  "checked_ts": 1796463479,
-  "run_id": "47505241207",
+  "checked_at": "2026-12-05T18:24:55+00:00",
+  "checked_ts": 1796495096,
+  "run_id": "47553557998",
   "repo": "olegmrponsao34-boop/nexra-paas-worker",
   "all_ok": true,
   "targets": {
@@ -10,7 +10,7 @@
       "url": "http://91.92.43.202:18443/health",
       "ok": true,
       "http": 200,
-      "ms": 207,
+      "ms": 247,
       "error": null
     }
   }
