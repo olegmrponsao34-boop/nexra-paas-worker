@@ -1,8 +1,8 @@
 {
   "service": "nexra-keepalive",
-  "checked_at": "2026-12-24T02:02:10+00:00",
-  "checked_ts": 1798077730,
-  "run_id": "51487725277",
+  "checked_at": "2026-12-24T08:41:49+00:00",
+  "checked_ts": 1798101709,
+  "run_id": "51547874216",
   "repo": "olegmrponsao34-boop/nexra-paas-worker",
   "all_ok": false,
   "targets": {
@@ -10,7 +10,7 @@
       "url": "http://91.92.43.202:18443/health",
       "ok": false,
       "http": null,
-      "ms": 151,
+      "ms": 184,
       "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     }
   }
